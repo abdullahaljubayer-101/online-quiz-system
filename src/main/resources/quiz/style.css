@@ -1,0 +1,122 @@
+.root {
+    -fx-background-color: #f4f4f8;
+    -fx-font-size: 14px;
+    -fx-text-background-color: #22223a;
+    -fx-focus-color: #4a3fb0;
+    -fx-faint-focus-color: transparent;
+}
+
+.page-title {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.bar-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.hint {
+    -fx-text-fill: #5e5e78;
+}
+
+.success {
+    -fx-text-fill: #1d7a4b;
+    -fx-font-weight: bold;
+}
+
+.error {
+    -fx-text-fill: #b3352b;
+    -fx-font-weight: bold;
+}
+
+.button {
+    -fx-background-color: white;
+    -fx-background-radius: 6px;
+    -fx-border-color: #cfcfe0;
+    -fx-border-radius: 6px;
+    -fx-padding: 8px 16px;
+    -fx-text-fill: #22223a;
+    -fx-cursor: hand;
+}
+
+.button:hover,
+.button:focused {
+    -fx-background-color: #ecebf7;
+    -fx-border-color: #4a3fb0;
+}
+
+.primary {
+    -fx-background-color: #4a3fb0;
+    -fx-border-color: #4a3fb0;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.primary:hover,
+.primary:focused {
+    -fx-background-color: #3a3190;
+}
+
+.role {
+    -fx-font-size: 16px;
+    -fx-min-width: 200px;
+    -fx-min-height: 110px;
+    -fx-text-alignment: center;
+}
+
+.bar {
+    -fx-alignment: center-left;
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #dcdce8 transparent;
+    -fx-padding: 12px 20px;
+    -fx-spacing: 16px;
+}
+
+.time {
+    -fx-font-family: monospace;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.scroll-pane,
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.list {
+    -fx-padding: 20px;
+    -fx-spacing: 16px;
+}
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-border-color: #dcdce8;
+    -fx-border-radius: 8px;
+    -fx-padding: 18px;
+    -fx-spacing: 10px;
+}
+
+.card-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.option-row {
+    -fx-alignment: center-left;
+    -fx-spacing: 10px;
+}
+
+.text-field {
+    -fx-padding: 8px 10px;
+}
+
+.right {
+    -fx-text-fill: #1d7a4b;
+    -fx-font-weight: bold;
+}
+
+.wrong {
+    -fx-text-fill: #b3352b;
+}

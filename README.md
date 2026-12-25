@@ -1,61 +1,82 @@
 # 📝 Online Quiz System
 
-![Java](https://img.shields.io/badge/Java-19-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![JavaFX](https://img.shields.io/badge/JavaFX-19-007396?style=flat-square)
-![Maven](https://img.shields.io/badge/Maven-C71A36?style=flat-square&logo=apachemaven&logoColor=white)
+<p>
+  <img alt="Java 21+" src="https://img.shields.io/badge/Java-21+-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white">
+  <img alt="JavaFX" src="https://img.shields.io/badge/desktop_app-JavaFX-4A3FB0?style=for-the-badge">
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3FB950?style=for-the-badge">
+</p>
 
-A desktop quiz app built with **JavaFX**. A teacher writes a 10-question multiple-choice quiz, and a student takes it against a **10-minute timer** and gets their mark right away. ⏱️
+A desktop app for short quizzes. A teacher writes 10 questions, and a student answers them in 10 minutes and sees the mark right away.
 
-I built it to learn **JavaFX, FXML layouts and scene switching**, and to connect two different user flows through shared data.
+I built the first version in 2022 to learn JavaFX, and later fixed its bugs and gave it a cleaner design.
 
----
+### 🔗 [Try the live demo](https://online-quiz-javafx.vercel.app)
 
-## ✨ Features
+It runs in your browser, nothing to install. It works best on a computer, and the first start can take up to a minute.
 
-### 👩‍🏫 Teacher
-- Write **10 questions**, each with **4 options**
-- Set the correct option for every question
-- Save the quiz (stored in `question.txt` and `answer.txt`)
+## 📸 Screenshots
 
-### 🧑‍🎓 Student
-- Start the quiz and answer all 10 questions
-- **10-minute countdown**; the quiz locks when time is up
-- Submit and instantly see the score, like `Mark: 8/10`
+| Taking the quiz | Seeing the result |
+| --- | --- |
+| ![Student screen with questions, a timer and a submit button](screenshots/quiz.png) | ![Result with right answers in green and a wrong one in red](screenshots/result.png) |
 
-## 🚀 Run it
+![Teacher screen with a question, four options and the right one selected](screenshots/teacher.png)
 
-**Requirements:** JDK 19+ and Maven.
+## ✨ What it does
+
+**👩‍🏫 Teacher**
+
+- Write 10 questions with 4 options each, and select the right one
+- Open the saved quiz again and change it
+
+**🧑‍🎓 Student**
+
+- Answer the questions while a 10 minute timer counts down
+- Get a warning if some questions are not answered
+- See the mark, with right answers in green and wrong ones in red
+- When the time is up, the quiz is submitted by itself
+
+## 🚀 Run it on your computer
+
+You need [Java 21 or newer](https://adoptium.net). Everything else is downloaded the first time.
 
 ```bash
-cd "Online Quiz Management System"
-mvn clean javafx:run
+git clone https://github.com/abdullahaljubayer-101/online-quiz-system.git
+cd online-quiz-system
+./mvnw javafx:run
 ```
 
-Or open the folder in **IntelliJ IDEA** and run `Main.java`.
+On Windows, use `mvnw.cmd javafx:run` for the last line.
 
-## 📁 Project structure
+A sample quiz is included. It is saved in `data/quiz.txt`.
+
+## 📂 What's inside
 
 ```text
-Online Quiz Management System/
-├── pom.xml
-├── question.txt / answer.txt         # Saved quiz data
-└── src/main/
-    ├── java/com/example/onlinequizmanagementsystem/
-    │   ├── Main.java                 # App entry point
-    │   ├── MainController.java       # Teacher / Student choice
-    │   ├── TeacherController.java    # Create the quiz
-    │   └── StudentController.java    # Take the quiz + timer + scoring
-    └── resources/.../
-        ├── main.fxml
-        ├── teacher.fxml
-        └── student.fxml
+online-quiz-system/
+├── src/main/
+│   ├── java/quiz/
+│   │   ├── Main.java      # starts the app
+│   │   ├── ui/            # what happens on each screen
+│   │   ├── store/         # reads and writes the quiz file
+│   │   └── model/         # a question
+│   └── resources/quiz/    # how the screens look
+├── data/                  # the saved quiz
+├── web/                   # puts the same app on a web page
+└── screenshots/
 ```
 
-## 🛠️ Built with
+## 🧠 What I practiced
 
-- ☕ Java 19
-- 🎨 JavaFX 19 + FXML
-- 📦 Maven
+- Building screens with JavaFX and FXML, and moving between them
+- Making a countdown timer
+- Checking what the user typed before saving it
+
+The live demo runs the real app on a small server and shows it in the browser with [noVNC](https://novnc.com).
+
+## 📄 License
+
+[MIT](LICENSE). You are free to use, change and share this code.
 
 ---
 

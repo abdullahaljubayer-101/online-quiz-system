@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="12" stylesheets="@style.css" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="quiz.ui.HomeController">
+    <Label styleClass="page-title" text="Online Quiz System" />
+    <Label styleClass="hint" text="10 questions, 10 minutes. Who are you?" />
+    <HBox alignment="CENTER" spacing="16">
+        <Button onAction="#openTeacher" styleClass="role" text="Teacher&#10;Write the quiz" />
+        <Button onAction="#openStudent" styleClass="role" text="Student&#10;Take the quiz" />
+    </HBox>
+</VBox>

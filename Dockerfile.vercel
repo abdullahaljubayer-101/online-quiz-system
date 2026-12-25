@@ -1,0 +1,25 @@
+# Only for the live demo. To run the app on your computer, see the README.
+
+FROM maven:3.9-eclipse-temurin-21 AS build
+WORKDIR /build
+COPY pom.xml .
+COPY src src
+RUN mvn -q -B package dependency:copy-dependencies -DincludeScope=runtime -DoutputDirectory=target/app \
+    && cp target/*.jar target/app/
+
+FROM node:24-trixie-slim
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        openjdk-21-jre-headless tigervnc-standalone-server openbox libgtk-3-0t64 libxtst6 libgl1 fonts-liberation \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /demo/web
+COPY web/package.json .
+RUN npm install --omit=dev --no-fund --no-audit
+COPY web .
+RUN cp fonts.conf /etc/fonts/local.conf
+COPY data /demo/data
+COPY --from=build /build/target/app /demo/app
+
+EXPOSE 80
+CMD ["node", "server.js"]
