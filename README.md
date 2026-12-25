@@ -12,7 +12,7 @@ I built the first version in 2022 to learn JavaFX, and later fixed its bugs and 
 
 ### 🔗 [Try the live demo](https://online-quiz-javafx.vercel.app)
 
-It runs in your browser, nothing to install. It works best on a computer, and the first start can take up to a minute.
+It runs in your browser, nothing to install. It works best on a computer, and the first start can take up to a minute. The free demo starts fresh after 5 to 10 minutes.
 
 ## 📸 Screenshots
 

@@ -34,7 +34,7 @@ function startSession() {
   const port = 5900 + display;
   const screen = spawn("Xvnc", [`:${display}`, "-geometry", SCREEN_SIZE, "-depth", "24", "-rfbport", port,
     "-localhost", "-SecurityTypes", "None", "-AcceptSetDesktopSize=0"], { stdio: "ignore" });
-  const session = { display, folder, port, screen };
+  const session = { display, folder, port, screen, connections: 0 };
 
   waitForPort(port).then(() => {
     session.windows = spawn("openbox", ["--config-file", "/demo/web/openbox.xml"], appOptions(session));
@@ -104,7 +104,14 @@ const server = createServer(async (request, response) => {
 
 // Passes everything between the browser and the visitor's screen.
 new WebSocketServer({ server, path: "/screen" }).on("connection", async (browser, request) => {
-  const id = new URL(request.url, "http://localhost").searchParams.get("visitor");
+  const query = new URL(request.url, "http://localhost").searchParams;
+  const id = query.get("visitor");
+
+  // The app to go on with is running on another server.
+  if (query.has("renew") && !sessions.has(id)) {
+    browser.close(4004, "not here");
+    return;
+  }
 
   if (!id || (!sessions.has(id) && sessions.size >= MAX_VISITORS)) {
     browser.close(4000, "busy");
@@ -115,13 +122,12 @@ new WebSocketServer({ server, path: "/screen" }).on("connection", async (browser
 
   const session = sessions.get(id);
   clearTimeout(session.timeout);
-  session.browser?.close();
-  session.browser = browser;
+  session.connections++;
 
   // The visitor may leave while the screen is still starting.
   browser.on("close", () => {
-    if (session.browser !== browser) return;
-    session.timeout = setTimeout(() => stopSession(id), KEEP_AFTER_LEAVING);
+    session.connections--;
+    if (session.connections === 0) session.timeout = setTimeout(() => stopSession(id), KEEP_AFTER_LEAVING);
   });
 
   await waitForPort(session.port);
