@@ -8,6 +8,9 @@ const address = `${location.origin.replace("http", "ws")}/screen?visitor=${visit
 const MAX_TRIES = 5;
 const IDLE_LIMIT = 10 * 60 * 1000;
 
+// The free server stops everything on a connection that is 5 minutes old, so start a new one before that.
+const RENEW_AFTER = 4 * 60 * 1000;
+
 let tries = 0;
 let lastUsed = Date.now();
 
@@ -33,17 +36,18 @@ function open() {
 
   app.addEventListener("connect", () => {
     tries = 0;
+    setTimeout(() => app.disconnect(), RENEW_AFTER);
     waitForWindow(app);
   });
 
-  // The free server closes long connections, so connect to the same app again.
+  // Connect to the same app again.
   app.addEventListener("disconnect", () => {
     if (busy) return say("Too many people are using the demo right now. Please try again in a few minutes.");
     if (Date.now() - lastUsed > IDLE_LIMIT) return say("The app stopped because nobody was using it. Reload the page to start again.");
     if (++tries > MAX_TRIES) return say("The connection was lost. Please reload the page.");
 
     say("Connecting again...");
-    setTimeout(open, 1000 * tries);
+    setTimeout(open, 1000 * (tries - 1));
   });
 }
 
